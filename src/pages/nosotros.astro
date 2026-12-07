@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Beneficio from '../components/Beneficio.astro';
+---
+<Layout title="Nosotros | Austro Market" description="Conoce la idea detrás de Austro Market.">
+  <section class="about-hero">
+    <p class="eyebrow">QUIÉNES SOMOS</p>
+    <h1>Un espacio para<br /><span>mostrar tu estilo.</span></h1>
+    <p class="about-intro">Austro Market nace como una propuesta de tienda online pensada para reunir ropa, calzado y accesorios en un solo lugar. Queremos que encontrar algo que te guste sea fácil y que cada persona pueda armar su propio estilo.</p>
+  </section>
+  <section class="about-content">
+    <div class="about-image"><img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=85" alt="Interior de una tienda de ropa" onerror="this.onerror=null;this.src='/producto-placeholder.svg'" /></div>
+    <div class="about-text"><p class="eyebrow">NUESTRA IDEA</p><h2>Lo simple también<br /><span>puede destacar.</span></h2><p>Buscamos ofrecer una selección variada con prendas y complementos que funcionen para el día a día. La tienda está organizada por categorías para que navegar por el catálogo sea rápido, claro y cómodo.</p><p>Este sitio es un proyecto académico desarrollado con Astro. Su catálogo es demostrativo y los botones simulan una bolsa de compras, sin procesar pagos reales.</p></div>
+  </section>
+  <section class="about-values">
+    <p class="eyebrow">LO QUE NOS MUEVE</p><h2>Una experiencia <span>sin complicaciones.</span></h2>
+    <div class="benefits-grid">
+      <Beneficio icono="✦" titulo="Variedad" texto="Ropa, calzado y accesorios en un mismo catálogo." />
+      <Beneficio icono="◎" titulo="Claridad" texto="Información sencilla para elegir con confianza." />
+      <Beneficio icono="♡" titulo="Personalidad" texto="Productos para expresar tu manera de ser." />
+    </div>
+  </section>
+  <section class="about-cta"><h2>¿Listo para encontrar tu favorito?</h2><a class="primary-button" href="/#catalogo">Ver catálogo <span>↗</span></a></section>
+</Layout>

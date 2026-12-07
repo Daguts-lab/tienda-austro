@@ -1,0 +1,27 @@
+---
+import Header from '../components/Header.astro';
+import '../styles/global.css';
+const { title = 'Austro Market | Tienda online', description = 'Moda y accesorios para tu día a día.' } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <Header />
+    <main><slot /></main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <a class="logo footer-logo" href="/">AUSTRO<span>.</span></a>
+        <p>Un estilo propio, todos los días.</p>
+        <small>© 2026 Austro Market · Proyecto académico</small>
+      </div>
+    </footer>
+  </body>
+</html>

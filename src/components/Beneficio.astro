@@ -1,0 +1,10 @@
+---
+const { icono, titulo, texto } = Astro.props;
+---
+<article class="benefit-card">
+  <span class="benefit-icon" aria-hidden="true">{icono}</span>
+  <div>
+    <h3>{titulo}</h3>
+    <p>{texto}</p>
+  </div>
+</article>

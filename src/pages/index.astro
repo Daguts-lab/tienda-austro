@@ -1,0 +1,78 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Beneficio from '../components/Beneficio.astro';
+import ProductCard from '../components/ProductCard.astro';
+import productos from '../data/productos.js';
+---
+<Layout title="Austro Market | Encuentra tu estilo" description="Tienda online de ropa, calzado y accesorios.">
+  <section class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">ESTILO QUE VA CONTIGO</p>
+      <h1>Encuentra eso que<br /><span>habla de ti.</span></h1>
+      <p class="hero-copy">Piezas versátiles, detalles únicos y básicos que combinan con tu ritmo.</p>
+      <a class="primary-button" href="#catalogo">Explorar catálogo <span>↗</span></a>
+      <div class="hero-note"><span class="note-line"></span> NUEVA TEMPORADA · 2026</div>
+    </div>
+    <div class="hero-photo">
+      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1400&q=90" alt="Personas disfrutando de la moda urbana" onerror="this.onerror=null;this.src='/producto-placeholder.svg'" />
+      <div class="photo-caption"><span>01 / 03</span><strong>Everyday essentials</strong></div>
+    </div>
+    <div class="hero-stamp">A<br />M</div>
+  </section>
+
+  <section class="benefits-section" aria-label="Beneficios de compra">
+    <Beneficio icono="✦" titulo="Selección especial" texto="Productos elegidos para combinar contigo." />
+    <Beneficio icono="↗" titulo="Compra sencilla" texto="Encuentra lo que buscas en pocos pasos." />
+    <Beneficio icono="♡" titulo="Estilo para todos" texto="Ideas cómodas para cada momento." />
+  </section>
+
+  <section class="catalog-section" id="catalogo">
+    <div class="section-heading">
+      <div><p class="eyebrow">NUESTROS FAVORITOS</p><h2>Elige tu próximo <span>favorito.</span></h2></div>
+      <p>Una pequeña selección para renovar tu día.</p>
+    </div>
+    <div class="filter-bar" aria-label="Filtrar productos">
+      <button class="filter-button active" data-filter="Todos">Todos</button>
+      <button class="filter-button" data-filter="Ropa">Ropa</button>
+      <button class="filter-button" data-filter="Calzado">Calzado</button>
+      <button class="filter-button" data-filter="Accesorios">Accesorios</button>
+      <span class="cart-count">Bolsa: <strong id="cart-count">0</strong></span>
+    </div>
+    <div class="product-grid" id="product-grid">
+      {productos.map((producto) => <ProductCard producto={producto} />)}
+    </div>
+  </section>
+
+  <section class="callout-section">
+    <div><p class="eyebrow">CONÓCENOS</p><h2>Más que una tienda,<br /><span>una forma de expresarte.</span></h2></div>
+    <a class="light-button" href="/nosotros">Nuestra historia <span>↗</span></a>
+  </section>
+</Layout>
+
+<script>
+  const filterButtons = document.querySelectorAll('.filter-button');
+  const productCards = document.querySelectorAll('.product-card');
+  const cartCount = document.querySelector('#cart-count');
+  let cart = 0;
+
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const category = button.getAttribute('data-filter');
+      filterButtons.forEach((item) => item.classList.remove('active'));
+      button.classList.add('active');
+      productCards.forEach((card) => {
+        const show = category === 'Todos' || card.getAttribute('data-category') === category;
+        card.classList.toggle('hidden', !show);
+      });
+    });
+  });
+
+  document.querySelectorAll('.add-button').forEach((button) => {
+    button.addEventListener('click', () => {
+      cart += 1;
+      if (cartCount) cartCount.textContent = String(cart);
+      button.textContent = 'Agregado ✓';
+      setTimeout(() => button.textContent = 'Agregar +', 900);
+    });
+  });
+</script>
